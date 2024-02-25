@@ -18,4 +18,4 @@ En este proyecto se van a compartir las prácticas realizadas en la asignatura d
 ![Licencia](https://github.com/hanaiga/LTAW-Practicas/blob/main/P0/Wiki/Licencia.png?raw=true)  
   
 _Esta licencia permite que otros puedan descargar cosas de mi página web y compartirlas, siempre que se reconozca su autoría, pero no se pueden cambiar de ninguna manera ni se pueden utilizar comercialmente._
-Para más información visita el siguiente [enlace](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+_Para más información visita el siguiente_ [enlace](https://creativecommons.org/licenses/by-nc-nd/4.0/).
