@@ -12,7 +12,7 @@ En este proyecto se van a compartir las prácticas realizadas en la asignatura d
 ## Enlaces de interés
   
 * JdeRobot Organization [RoboticsAcademy](https://jderobot.github.io/RoboticsAcademy/)
-* JdeRobot Organization [Unibotics](https://unibotics.org/)
+* JdeRobot Organization [Unibotics](https://unibotics.org/academy/)
   
 ## Licencia
 ![Licencia](https://github.com/hanaiga/LTAW-Practicas/blob/main/P0/Wiki/Licencia.png?raw=true)  
