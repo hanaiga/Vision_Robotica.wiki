@@ -37,5 +37,33 @@ Como lo que nos interesa es seguir la línea y esta destaca por su color en rojo
 Posteriormente, para extraer el color, vamos a utilizar la función _inRange()_ de OpenCV la cual recibe dos argumentos de entrada que sería el valor de intensidad mínimo y el valor de intensidad máximo y la imagen deseada y devuelve una imagen binaria donde los pixeles blancos corresponden a los pixeles que cumplen con el rango de color establecido (que corresponderían en este caso a la línea roja) y los píxeles negro al resto de pixeles que no están en el rango. 
 
 `min_rgb = np.array([200, 0, 0], dtype=np.uint8)`
+
 `max_rgb = np.array([255, 100, 100], dtype=np.uint8)`
-`img_Segmentada = cv.inRange(img_interes, min_rgb, max_rgb)`
+
+`img_Segmentada = cv.inRange(img, min_rgb, max_rgb)`
+
+En este caso, se hicieron experimentos con el rango de color hasta dar con el adecuado. La imagen resultante se puede observar a continuación, donde se ha conseguido eliminar todos los otros elementos y mantener solo los píxeles pertenecientes a la línea.
+
+![img_segmentada](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/img_segmentada.jpg)
+
+Para la tarea de seguimiento de la línea, nos interesa encontrar el centro de dicha línea para usarlo de guía para el coche. Para ello vamos a utilizar la función _findContours()_ de OpenCV la cual recibe como entrada la imagen deseada y los métodos que se desean utilizar. En este caso utilizaremos el modo _cv.RETR_EXTERNAL_ ya que solo nos interesa encontrar los contornos externos de la línea y el modo _cv.CHAIN_APPROX_SIMPLE_ que sería el método de búsqueda de contornos simple. 
+
+`contornos, _ = cv.findContours(img_Segmentada, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)`
+
+Una vez calculados los contornos debemos buscar el contorno más grande, para ello utilizamos la función max() de OpenCV pasándole como argumentos los contornos calculados y que encuentre el contorno que tenga mayor área. Posteriormente, a ese contorno calculamos su momento para quedarnos con las coordenadas del centroide. 
+
+`contorno_grande = max(contornos, key=cv.contourArea)`
+`M = cv.moments(contorno_grande)`
+ 
+Apartir del momento del contorno más grande obtenemos las coordenadas de su centroide y las representamos sobre la imagen para que nos sirvan como guía. 
+
+`cord_x_contorno = int(M["m10"] / M["m00"])`
+
+`cord_y_contorno = int(M["m01"] / M["m00"])`
+
+`cv.circle(img, (cord_x_contorno, cord_y_contorno), 5, (0, 255, 0), -1)`
+
+`cv.drawContours(img, [contorno_grande], -1, (0, 255, 0), 2)`
+
+`cv.circle(img, (320, 240), 5, (0, 0, 255), -1)`
+
