@@ -94,7 +94,7 @@ Ya tenemos el centroide de la línea pero debemos encontrar el centro de la imag
 
 `cv.circle(img, (320, 240), 5, (255, 0, 0), -1)`
 
-![https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centr_img.jpg](centro imag)
+![centro_imag](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centr_img.jpg)
 
 ## Ejecución
 
