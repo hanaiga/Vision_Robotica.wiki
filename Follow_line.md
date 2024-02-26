@@ -10,7 +10,7 @@ La práctica consiste en ejecutar un control reactivo PID que sea capaz de segui
 
 La información acerca de la instalación y preparación del entorno se encuentra en el siguiente [enlace](https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/follow_line/). La práctica se va a desarrollar en la página [Unibotics](https://unibotics.org/academy/) de JdeRoboot Organization.  
 
-## Follow_line
+## Pre-Procesamiento
 
 Para poder comenzar con la práctica el primer paso es importar los módulos que vamos a utilizar para ejecutar nuestro programa. En este caso se han utilizado los siguientes módulos: 
 
@@ -82,6 +82,7 @@ Apartir del momento del contorno más grande obtenemos las coordenadas de su cen
 
 `cv.drawContours(img, [contorno_grande], -1, (0, 255, 0), 2)`
 
+![centroide linea](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centroide.jpg)
 
 Ya tenemos el centroide de la línea pero debemos encontrar el centro de la imagen para poder comparar continuamente el centro de la línea con el centro de la imagen y hacer que coincidan para que el coche no se salga de la línea. Para obtener el centro de la imagen utilizamos la función shape() de OpenCV, la cual nos devuelve el alto y ancho de la imagen. En este caso la imagen tiene un tamaño de 640 x 480 por lo tanto, el centro será 320 x 240. Estas coordenadas las usamos para representar el centro de la imagen constantemente y que nos sirva como guía tambien. 
 
@@ -92,4 +93,8 @@ Ya tenemos el centroide de la línea pero debemos encontrar el centro de la imag
 `ancho = img.shape[1]`
 
 `cv.circle(img, (320, 240), 5, (255, 0, 0), -1)`
+
+![https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centr_img.jpg](centro imag)
+
+## Ejecución
 
