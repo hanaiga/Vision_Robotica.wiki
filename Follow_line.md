@@ -88,3 +88,5 @@ Ya tenemos el centroide de la línea pero debemos encontrar el centro de la imag
 
 ## Ejecución
 
+P -> añadir sin cambio de lo de curvas, con curvas,
+PD -> al usar d cambia 
