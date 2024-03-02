@@ -86,8 +86,30 @@ Ya tenemos el centroide de la línea pero debemos encontrar el centro de la imag
 
 ![centro_imag](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centr_img.jpg)
 
-## Ejecución
+Para poder conseguir que el coche mantenga un comportamiento adecuado, se va a centrar la atención en el punto más alejado de la línea, es decir en el horizonte, de esta manera nos podemos anticipar a las trayectorias del coche. Por lo tanto, para poder centrar la atención en una zona concreta de la imagen se utiliza la ROI, de esta manera se consigue algo parecido a la siguiente imagen. 
 
-P -> añadir sin cambio de lo de curvas, con curvas,
-PD -> al usar d cambia 
-intentar lo de que cuando choka para
+
+## Ejecución
+Ya que queremos que el coche siga uba linea recta que no se salga y que termine el circuito, hay muchas coas que se tienen que tener en cuenta. Primero la parte de pre-procesamiento es muy importante que se encuentre la linea ya que va a ser pripordial para que el coche pueda mantener la trayectoria, luego otros cosos que tienen un papel muy importante son la velocidad de los controladores. 
+En esta sección se van a presentar algunas de las muchas pruebas realizadas para conseguir una conducción continua, limpia y óptima. Las pruebas consistieron en implementar distintas soluciones y en probar distintas soluciones y parámetros, entre ellos el kp, kd, v y w.   
+
+
+### Controlador Proporcional
+en que consiste el copntrolador proporcila --> 
+
+
+### Control de curvas y rectas 
+
+--> se ha hecho lo siguiente para bla bla y mejorar el tiempo y bla bla 
+
+### Controlador proporcional y derivativo
+
+--> se añadid control derivativo 
+
+### Control de choque
+
+--> para mantener el coche siempre circulando hay que tener en cuenta cuando choca y así poder seguir con el cercuito y no tener q andar ejecutando 
+constantemente
+
+
+## Conclusiones 
