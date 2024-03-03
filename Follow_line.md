@@ -82,7 +82,7 @@ Para asegurar una conducción adecuado del coche, nos enfocaremos en el punto m�
 
 Para asegurar que el vehículo siga una línea recta y complete el circuito con éxito, es crucial abordar diversos aspectos. En primer lugar, el preprocesamiento desempeña un papel fundamental al detectar la línea, lo cual es esencial para que el vehículo mantenga su trayectoria. Además, aspectos como la velocidad de los controladores son igualmente importantes para garantizar un desplazamiento continuo y óptimo.
 
-Durante el desarrollo, se llevaron a cabo numerosas pruebas con el objetivo de lograr una conducción óptima y eficiente. Estas pruebas implicaron la implementación y evaluación de diversas soluciones, así como la experimentación con diferentes parámetros, incluyendo los valores de \( Kp \) (ganancia proporcional), \( Kd \) (ganancia derivativa), \( v \) (velocidad lineal) y \( w \) (velocidad angular).
+Durante el desarrollo, se llevaron a cabo numerosas pruebas con el objetivo de lograr una conducción óptima y eficiente. Estas pruebas implicaron la implementación y evaluación de diversas soluciones, así como la experimentación con diferentes parámetros, incluyendo los valores de ganancia proporcional \( Kp \), ganancia derivativa \( Kd \), velocidad lineal \( v \) y velocidad angular \( w \).
 
 El proceso de optimización consistió en encontrar el equilibrio entre estos parámetros, con el fin de lograr una conducción fluida y precisa que permitiera al vehículo mantener su trayectoria a lo largo del circuito.
 
