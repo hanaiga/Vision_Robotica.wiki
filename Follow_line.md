@@ -100,9 +100,7 @@ El proceso de optimización consistió en encontrar el equilibrio entre estos pa
 
 ### Controlador Proporcional
 
-Para empezar a abordar el problema se utilizó un controlador proporcional simple, donde en principio se fueron experimentando con la velocidad lineal \( v \)  y la ganancia proporcional \( Kp \)  hasta que el coche se estableció sobre la linea y no se poducían oscilacones. 
-
-Para comenzar con la resolución del problema, se implementó un controlador proporcional básico. Se comenzó experimentando con la velocidad lineal \( v \) y la ganancia proporcional \( Kp \), ajustándolas gradualmente hasta lograr que el vehículo siga la línea sin generar oscilaciones. Con este enfoque se estableció una base para el control del vehículo y permitió avanzar hacia soluciones más refinadas. En el siguiente vídeo se pueden observar los resultados obtenidos.
+Para comenzar con la resolución del problema, se implementó un controlador proporcional básico. Se comenzó experimentando con la velocidad lineal y la ganancia proporcional, ajustándolas gradualmente hasta lograr que el vehículo siga la línea sin generar oscilaciones. Con este enfoque se estableció una base para el control del vehículo y permitió avanzar hacia soluciones más refinadas. En el siguiente vídeo se pueden observar los resultados obtenidos.
 
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/vEL75EiP_2E)
 
