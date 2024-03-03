@@ -121,16 +121,19 @@ Con el objetivo de reducir aún más el tiempo total de recorrido y lograr una c
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/FKSe9lCcfGE)
 
 
-### Control de choque
+### Control de obstáculos
 
---> para mantener el coche siempre circulando hay que tener en cuenta cuando choca y así poder seguir con el cercuito y no tener q andar ejecutando 
-constantemente
+Para abordar el problema de los obstáculos o la pérdida de la línea, se implementó una solución que permite al vehículo recuperarse de manera más robusta. Para ello, cuando el vehículo no detecta la línea, se establece la velocidad lineal en cero y se utiliza la velocidad angular en la dirección almacenada en la iteración anterior para girar hasta que se vuelva a encontrar la línea y el vehículo pueda reanudar su trayectoria en el circuito. Esta estrategia mejora la robustez de la conducción, permitiendo al vehículo seguir con su trayectoria incluso después de enfrentarse a obstáculos o pérdidas momentáneas de la línea de seguimiento.
+
 
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/N87plIdhK9o)
 
 ## Conclusiones 
 
-como se puede observar en los resultados, gracias a las distintas implementaciones hemos conseguido reducir el tiempo de tal a tal y además hemos conseguido que el coche siga circulando aunque se tope con obstaculos y retome su trayectoria.
+Como se puede observar en los anteriores videos, gracias a las diversas implementaciones realizadas, se ha logrado el vehículo continúe circulando incluso cuando se enfrenta a obstáculos, retomando su trayectoria de manera efectiva y en un tiempo total de 45 segundos. Aunque este progreso es significativo, el tiempo de recorrido podría reducirse aún más mediante experimentación adicional con la velocidad lineal, angular y las constantes de ganancia. Además, otra posibilidad sería implementar el control integral junto con los otros controles ya implementados para mejorar aún más el rendimiento del vehículo en el circuito.
 
-
-[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/vEL75EiP_2E)
+## Licencia
+![Licencia](https://github.com/hanaiga/LTAW-Practicas/blob/main/P0/Wiki/Licencia.png?raw=true)  
+  
+_Esta licencia permite que otros puedan descargar cosas de mi página web y compartirlas, siempre que se reconozca su autoría, pero no se pueden cambiar de ninguna manera ni se pueden utilizar comercialmente._
+_Para más información visita el siguiente_ [enlace](https://creativecommons.org/licenses/by-nc-nd/4.0/).
