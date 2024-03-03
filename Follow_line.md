@@ -90,27 +90,43 @@ Para poder conseguir que el coche mantenga un comportamiento adecuado, se va a c
 
 
 ## Ejecución
-Ya que queremos que el coche siga uba linea recta que no se salga y que termine el circuito, hay muchas coas que se tienen que tener en cuenta. Primero la parte de pre-procesamiento es muy importante que se encuentre la linea ya que va a ser pripordial para que el coche pueda mantener la trayectoria, luego otros cosos que tienen un papel muy importante son la velocidad de los controladores. 
-En esta sección se van a presentar algunas de las muchas pruebas realizadas para conseguir una conducción continua, limpia y óptima. Las pruebas consistieron en implementar distintas soluciones y en probar distintas soluciones y parámetros, entre ellos el kp, kd, v y w.   
+
+Para asegurar que el vehículo siga una línea recta y complete el circuito con éxito, es crucial abordar diversos aspectos. En primer lugar, el preprocesamiento desempeña un papel fundamental al detectar la línea, lo cual es esencial para que el vehículo mantenga su trayectoria. Además, aspectos como la velocidad de los controladores son igualmente importantes para garantizar un desplazamiento continuo y óptimo.
+
+Durante el desarrollo, se llevaron a cabo numerosas pruebas con el objetivo de lograr una conducción óptima y eficiente. Estas pruebas implicaron la implementación y evaluación de diversas soluciones, así como la experimentación con diferentes parámetros, incluyendo los valores de \( Kp \) (ganancia proporcional), \( Kd \) (ganancia derivativa), \( v \) (velocidad lineal) y \( w \) (velocidad angular).
+
+El proceso de optimización consistió en encontrar el equilibrio entre estos parámetros, con el fin de lograr una conducción fluida y precisa que permitiera al vehículo mantener su trayectoria a lo largo del circuito.
 
 
 ### Controlador Proporcional
-en que consiste el copntrolador proporcila --> 
+
+Para empezar a abordar el problema se utilizó un controlador proporcional simple, donde en principio se fueron experimentando con la velocidad lineal \( v \)  y la ganancia proporcional \( Kp \)  hasta que el coche se estableció sobre la linea y no se poducían oscilacones. 
+
+Para comenzar con la resolución del problema, se implementó un controlador proporcional básico. Se comenzó experimentando con la velocidad lineal \( v \) y la ganancia proporcional \( Kp \), ajustándolas gradualmente hasta lograr que el vehículo siga la línea sin generar oscilaciones. Con este enfoque se estableció una base para el control del vehículo y permitió avanzar hacia soluciones más refinadas. En el siguiente vídeo se pueden observar los resultados obtenidos.
+
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/vEL75EiP_2E)
 
 
 ### Control de curvas y rectas 
 
---> se ha hecho lo siguiente para bla bla y mejorar el tiempo y bla bla 
+Una vez implementado el control proporcional, se decidió aumentar la velocidad lineal para reducir el tiempo total de recorrido del vehículo en el circuito. Para ello, en tramos rectos, se fijó la velocidad angular en 0 para mantener una trayectoria recta y constante mientras que la velocidad lineal aumentó. Sin embargo, en las secciones curvas del circuito, se utilizó el control proporcional para ajustar la velocidad angular pero manteniendo la velocidad lineal constante. Esta estrategia permitió al vehículo adaptarse más al circuito y reducir un poco el tiempo total de recorrido. 
+
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/A4QVVyf76nM)
+
 
 ### Controlador proporcional y derivativo
+ 
+Con el objetivo de reducir aún más el tiempo total de recorrido y lograr una conducción más rápida y estable, se optó por implementar un control derivativo adicional al control proporcional ya establecido. Se llevaron a cabo varios experimentos ajustando tanto la ganancia proporcional \( Kp \) como la ganancia derivativa \( Kd \) hasta encontrar los valores óptimos. El siguiente video muestra los resultados obtenidos.
 
---> se añadid control derivativo 
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/FKSe9lCcfGE)
+
 
 ### Control de choque
 
 --> para mantener el coche siempre circulando hay que tener en cuenta cuando choca y así poder seguir con el cercuito y no tener q andar ejecutando 
 constantemente
 
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/N87plIdhK9o)
 
 ## Conclusiones 
 
