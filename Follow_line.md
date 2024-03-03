@@ -117,5 +117,4 @@ constantemente
 como se puede observar en los resultados, gracias a las distintas implementaciones hemos conseguido reducir el tiempo de tal a tal y además hemos conseguido que el coche siga circulando aunque se tope con obstaculos y retome su trayectoria.
 
 
-
- 
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/vEL75EiP_2E)
