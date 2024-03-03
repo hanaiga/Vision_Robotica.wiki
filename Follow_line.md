@@ -78,7 +78,7 @@ Una vez obtenido el centroide de la línea, hay determinar el centro de la image
 Para asegurar una conducción adecuado del vehículo, nos enfocaremos en el punto más alejado de la línea, es decir, en el horizonte. De esta manera, podremos anticipar las trayectorias del vehículo y tomar las decisiones apropiadas. Para centrar nuestra atención en una zona específica de la imagen, utilizaremos una Región de Interés (ROI). La ROI nos permitirá delimitar y enfocarnos en la parte de la imagen que contiene la información relevante para el seguimiento de la línea, lo que facilitará el control y la toma de decisiones del vehículo.
 
 
-## Ejecución
+## Ejecución y Simulación
 
 Para asegurar que el vehículo siga una línea recta y complete el circuito con éxito, es crucial abordar diversos aspectos. En primer lugar, el preprocesamiento desempeña un papel fundamental al detectar la línea, lo cual es esencial para que el vehículo mantenga su trayectoria. Además, aspectos como la velocidad de los controladores son igualmente importantes para garantizar un desplazamiento continuo y óptimo.
 
@@ -94,21 +94,21 @@ Para comenzar con la resolución del problema, se implementó un controlador pro
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/vEL75EiP_2E)
 
 
-### Control en curvas y rectas 
+### Control en Curvas y Rectas 
 
 Una vez implementado el control proporcional, se decidió aumentar la velocidad lineal para reducir el tiempo total de recorrido del vehículo en el circuito. Para ello, en tramos rectos, se fijó la velocidad angular en 0 para mantener una trayectoria recta y constante mientras que la velocidad lineal aumentó. Sin embargo, en las secciones curvas del circuito, se utilizó el control proporcional para ajustar la velocidad angular pero manteniendo la velocidad lineal constante. Esta estrategia permitió al vehículo adaptarse más al circuito y reducir un poco el tiempo total de recorrido. 
 
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/A4QVVyf76nM)
 
 
-### Controlador proporcional y derivativo
+### Controlador Proporcional y Derivativo
  
 Con el objetivo de reducir aún más el tiempo total de recorrido y lograr una conducción más rápida y estable, se optó por implementar un control derivativo adicional al control proporcional ya establecido. Se llevaron a cabo varios experimentos ajustando tanto la ganancia proporcional \( Kp \) como la ganancia derivativa \( Kd \) hasta encontrar los valores óptimos. El siguiente vídeo muestran los resultados obtenidos.
 
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/FKSe9lCcfGE)
 
 
-### Control de obstáculos
+### Control de Obstáculos
 
 Para abordar el problema de los obstáculos o la pérdida de la línea, se implementó una solución que permite al vehículo recuperarse de manera más robusta. Para ello, cuando el vehículo no detecta la línea, se establece la velocidad lineal en cero y se utiliza la velocidad angular en la dirección almacenada en la iteración anterior para girar hasta que se vuelva a encontrar la línea y el vehículo pueda reanudar su trayectoria en el circuito. Esta estrategia mejora la robustez de la conducción, permitiendo al vehículo seguir con su trayectoria incluso después de enfrentarse a obstáculos o pérdidas momentáneas de la línea de seguimiento.
 
