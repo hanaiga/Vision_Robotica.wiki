@@ -91,21 +91,21 @@ El proceso de optimización consistió en encontrar el equilibrio entre estos pa
 
 Para comenzar con la resolución del problema, se implementó un controlador proporcional básico. Se comenzó experimentando con la velocidad lineal y la ganancia proporcional, ajustándolas gradualmente hasta lograr que el vehículo siga la línea sin generar oscilaciones. Con este enfoque se estableció una base para el control del vehículo y permitió avanzar hacia soluciones más refinadas. En el siguiente vídeo se pueden observar los resultados obtenidos.
 
-[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/vEL75EiP_2E)
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/vEL75EiP_2E)
 
 
 ### Control de curvas y rectas 
 
 Una vez implementado el control proporcional, se decidió aumentar la velocidad lineal para reducir el tiempo total de recorrido del vehículo en el circuito. Para ello, en tramos rectos, se fijó la velocidad angular en 0 para mantener una trayectoria recta y constante mientras que la velocidad lineal aumentó. Sin embargo, en las secciones curvas del circuito, se utilizó el control proporcional para ajustar la velocidad angular pero manteniendo la velocidad lineal constante. Esta estrategia permitió al vehículo adaptarse más al circuito y reducir un poco el tiempo total de recorrido. 
 
-[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/A4QVVyf76nM)
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/A4QVVyf76nM)
 
 
 ### Controlador proporcional y derivativo
  
 Con el objetivo de reducir aún más el tiempo total de recorrido y lograr una conducción más rápida y estable, se optó por implementar un control derivativo adicional al control proporcional ya establecido. Se llevaron a cabo varios experimentos ajustando tanto la ganancia proporcional \( Kp \) como la ganancia derivativa \( Kd \) hasta encontrar los valores óptimos. El siguiente video muestra los resultados obtenidos.
 
-[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/FKSe9lCcfGE)
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/FKSe9lCcfGE)
 
 
 ### Control de obstáculos
