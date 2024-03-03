@@ -113,3 +113,5 @@ constantemente
 
 
 ## Conclusiones 
+
+como se puede observar en los resultados, gracias a las distintas implementaciones hemos conseguido reducir el tiempo de tal a tal y además hemos conseguido que el coche siga circulando aunque se tope con obstaculos y retome su trayectoria. 
