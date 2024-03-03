@@ -113,7 +113,7 @@ Con el objetivo de reducir aún más el tiempo total de recorrido y lograr una c
 Para abordar el problema de los obstáculos o la pérdida de la línea, se implementó una solución que permite al vehículo recuperarse de manera más robusta. Para ello, cuando el vehículo no detecta la línea, se establece la velocidad lineal en cero y se utiliza la velocidad angular en la dirección almacenada en la iteración anterior para girar hasta que se vuelva a encontrar la línea y el vehículo pueda reanudar su trayectoria en el circuito. Esta estrategia mejora la robustez de la conducción, permitiendo al vehículo seguir con su trayectoria incluso después de enfrentarse a obstáculos o pérdidas momentáneas de la línea de seguimiento.
 
 
-[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/gazebo_sim.jpg)](https://youtu.be/N87plIdhK9o)
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/N87plIdhK9o)
 
 ## Conclusiones 
 
