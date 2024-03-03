@@ -94,7 +94,7 @@ Para comenzar con la resolución del problema, se implementó un controlador pro
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/vEL75EiP_2E)
 
 
-### Control de curvas y rectas 
+### Control en curvas y rectas 
 
 Una vez implementado el control proporcional, se decidió aumentar la velocidad lineal para reducir el tiempo total de recorrido del vehículo en el circuito. Para ello, en tramos rectos, se fijó la velocidad angular en 0 para mantener una trayectoria recta y constante mientras que la velocidad lineal aumentó. Sin embargo, en las secciones curvas del circuito, se utilizó el control proporcional para ajustar la velocidad angular pero manteniendo la velocidad lineal constante. Esta estrategia permitió al vehículo adaptarse más al circuito y reducir un poco el tiempo total de recorrido. 
 
