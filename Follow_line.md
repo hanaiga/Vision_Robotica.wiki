@@ -2,7 +2,7 @@
 
 ## Descripción 
 
-La práctica consiste en ejecutar un control reactivo PID que sea capaz de seguir una línea pintada en el circuito. Para ello, hay que programar un coche de Fórmula1 para que siga la línea pintada en el circuito. 
+La práctica consiste en ejecutar un control reactivo PID que sea capaz de seguir una línea pintada en el circuito. Para ello, hay que programar un vehículo de Fórmula1 para que siga la línea pintada en el circuito. 
 
 ![](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/cabecero.png)
 
@@ -25,13 +25,13 @@ Para poder comenzar con la práctica el primer paso es importar los módulos que
 `import math`
 
 
-Una vez importados los módulos comenzamos con el procesamiento de las imágenes y para obtener las mismas hay que utilizar la instrucción: 
+Una vez importados los módulos comenzamos con el procesamiento de las imágenes y para obtener las mismas hay que utilizar la siguiente instrucción: 
 
 `img = HAL.getImage()`
 
 
 
-La primera imagen que obtenemos es la que se se puede observar a continuación, donde se puede observar que la línea que tiene que seguir el coche destaca debido a su color rojo. 
+La primera imagen que obtenemos es la que se se puede observar a continuación, donde se puede observar que la línea que tiene que seguir el vehículo destaca debido a su color rojo. 
 
 ![img](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/img1.jpg)
 
@@ -47,13 +47,13 @@ Tras experimentar con el rango de color hasta dar con el adecuado, la imagen res
 
 
 
-Para la tarea de seguimiento de la línea, es necesario encontrar el centro de dicha línea para usarlo de guía para el coche, se va a utilizar la función _findContours()_ de OpenCV. 
+Para la tarea de seguimiento de la línea, es necesario encontrar el centro de dicha línea para usarlo de guía para el vehículo, para ello se puede utilizar la función _findContours()_ de OpenCV. 
 
 `contornos, _ = cv.findContours(img_Segmentada, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)`
 
 
 
-Una vez calculados los contornos hay que encontrar el contorno más grande y posteriormente calcular su momento para quedarnos con las coordenadas del centroide, el cual representaremos sobre la imagen para que sirga como guía. 
+Una vez calculados los contornos hay que encontrar el contorno más grande y posteriormente calcular su momento para quedarnos con las coordenadas del centroide, el cual representaremos sobre la imagen para que sirva como guía. 
 
 `cv.circle(img, (cord_x_contorno, cord_y_contorno), 5, (0, 255, 0), -1)`
 
@@ -63,7 +63,7 @@ Una vez calculados los contornos hay que encontrar el contorno más grande y pos
 ![centroide linea](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centroide.jpg)
 
 
-Una vez obtenido el centroide de la línea, hay determinar el centro de la imagen para compararlo continuamente con el centroide de la línea. Esto nos permitirá asegurarnos de que el coche permanezca en la línea. En este caso, la imagen tiene un tamaño de 640x480 píxeles, por lo tanto, el centro de la imagen se encuentra en las coordenadas (320, 240). Estas coordenadas se utilizan como referencia constante del centro de la imagen, lo que nos ayuda a guiar el coche y mantenerlo en la trayectoria correcta.
+Una vez obtenido el centroide de la línea, hay determinar el centro de la imagen para compararlo continuamente con el centroide de la línea. Esto nos permitirá asegurarnos de que el vehículo permanezca en la línea. En este caso, la imagen tiene un tamaño de 640x480 píxeles, por lo tanto, el centro de la imagen se encuentra en las coordenadas (320, 240). Estas coordenadas se utilizan como referencia constante del centro de la imagen, lo que nos ayuda a guiar el vehículo y mantenerlo en la trayectoria correcta.
 
 `img = HAL.getImage()`
 
@@ -75,7 +75,7 @@ Una vez obtenido el centroide de la línea, hay determinar el centro de la image
 
 ![centro_imag](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centr_img.jpg)
 
-Para asegurar una conducción adecuado del coche, nos enfocaremos en el punto más alejado de la línea, es decir, en el horizonte. De esta manera, podremos anticipar las trayectorias del coche y tomar las decisiones apropiadas. Para centrar nuestra atención en una zona específica de la imagen, utilizaremos una Región de Interés (ROI). La ROI nos permitirá delimitar y enfocarnos en la parte de la imagen que contiene la información relevante para el seguimiento de la línea, lo que facilitará el control y la toma de decisiones del coche.
+Para asegurar una conducción adecuado del vehículo, nos enfocaremos en el punto más alejado de la línea, es decir, en el horizonte. De esta manera, podremos anticipar las trayectorias del vehículo y tomar las decisiones apropiadas. Para centrar nuestra atención en una zona específica de la imagen, utilizaremos una Región de Interés (ROI). La ROI nos permitirá delimitar y enfocarnos en la parte de la imagen que contiene la información relevante para el seguimiento de la línea, lo que facilitará el control y la toma de decisiones del vehículo.
 
 
 ## Ejecución
@@ -103,7 +103,7 @@ Una vez implementado el control proporcional, se decidió aumentar la velocidad 
 
 ### Controlador proporcional y derivativo
  
-Con el objetivo de reducir aún más el tiempo total de recorrido y lograr una conducción más rápida y estable, se optó por implementar un control derivativo adicional al control proporcional ya establecido. Se llevaron a cabo varios experimentos ajustando tanto la ganancia proporcional \( Kp \) como la ganancia derivativa \( Kd \) hasta encontrar los valores óptimos. El siguiente video muestra los resultados obtenidos.
+Con el objetivo de reducir aún más el tiempo total de recorrido y lograr una conducción más rápida y estable, se optó por implementar un control derivativo adicional al control proporcional ya establecido. Se llevaron a cabo varios experimentos ajustando tanto la ganancia proporcional \( Kp \) como la ganancia derivativa \( Kd \) hasta encontrar los valores óptimos. El siguiente vídeo muestran los resultados obtenidos.
 
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/FKSe9lCcfGE)
 
@@ -115,9 +115,13 @@ Para abordar el problema de los obstáculos o la pérdida de la línea, se imple
 
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/video_simulacion.png)](https://youtu.be/N87plIdhK9o)
 
+
+
 ## Conclusiones 
 
+
 Como se puede observar en los anteriores videos, gracias a las diversas implementaciones realizadas, se ha logrado el vehículo continúe circulando incluso cuando se enfrenta a obstáculos, retomando su trayectoria de manera efectiva y en un tiempo total de 45 segundos. Aunque este progreso es significativo, el tiempo de recorrido podría reducirse aún más mediante experimentación adicional con la velocidad lineal, angular y las constantes de ganancia. Además, otra posibilidad sería implementar el control integral junto con los otros controles ya implementados para mejorar aún más el rendimiento del vehículo en el circuito.
+
 
 ## Licencia
 ![Licencia](https://github.com/hanaiga/LTAW-Practicas/blob/main/P0/Wiki/Licencia.png?raw=true)  
