@@ -12,7 +12,7 @@ La información acerca de la instalación y preparación del entorno se encuentr
 
 ## Pre-Procesamiento
 
-Para poder comenzar con la práctica el primer paso es importar los módulos que vamos a utilizar para ejecutar nuestro programa. En este caso se han utilizado los siguientes módulos: 
+Para poder comenzar con la práctica el primer paso es importar los módulos que se van a utilizar para ejecutar el programa. En este caso se han utilizado los siguientes módulos: 
 
 `from GUI import GUI`
 
@@ -22,59 +22,48 @@ Para poder comenzar con la práctica el primer paso es importar los módulos que
 
 `import numpy as np`
 
+`import math`
 
 
-Una vez importados los módulos comenzamos con el procesamiento de las imágenes y para ello hay que utilizar la instrucción: 
+Una vez importados los módulos comenzamos con el procesamiento de las imágenes y para obtener las mismas hay que utilizar la instrucción: 
 
 `img = HAL.getImage()`
 
 
 
-La primera imagen que obtenemos es la que se se puede observar a continuación, donde se puede observar que la línea que tiene que seguir el coche destaca por tener color rojo. 
+La primera imagen que obtenemos es la que se se puede observar a continuación, donde se puede observar que la línea que tiene que seguir el coche destaca debido a su color rojo. 
 
 ![img](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/img1.jpg)
 
+Dado que el objetivo es seguir la línea en la imagen, optaremos por utilizar un filtro de color para segmentar la línea. Aunque una opción común es convertir la imagen al espacio de color HSV, en este caso se ha optado por utilizar el espacio de color RGB.
 
+Antes de aplicar el filtro de color, es necesario convertir la imagen del formato BGR (que es el formato predeterminado utilizado por OpenCV) al formato RGB, ya que se va a trabajar con este último.
 
-Como lo que nos interesa es seguir la línea y esta destaca por su color en rojo vamos a utilizar un filtro de color para segmentar y quedarnos con la línea solo. Una manera es convertir la imagen al espacio HSV para poder filtrar por color, pero en este caso se ha optado por utilizar el espacio RGB. Para ello, lo primero que hay que hacer es convertir la imagen de BGR al RGB, ya que el módulo de OpenCV carga la imagen así por defecto y a nosotros nos interesa el RGB.
+Una vez que la imagen está en el formato RGB, se define un rango de valores que representen el color rojo en el espacio RGB. Luego, se aplica este filtro de color sobre la imagen para segmentar la región que contiene la línea roja.
 
-`img = cv.cvtColor(img, cv.COLOR_BGR2RGB)`  
-
-
-
-Posteriormente, para extraer el color, vamos a utilizar la función _inRange()_ de OpenCV la cual recibe dos argumentos de entrada que sería el valor de intensidad mínimo y el valor de intensidad máximo y la imagen deseada y devuelve una imagen binaria donde los pixeles blancos corresponden a los pixeles que cumplen con el rango de color establecido (que corresponderían en este caso a la línea roja) y los píxeles negro al resto de pixeles que no están en el rango. 
-
-
-
-
-
-En este caso, se hicieron experimentos con el rango de color hasta dar con el adecuado. La imagen resultante se puede observar a continuación, donde se ha conseguido eliminar todos los otros elementos y mantener solo los píxeles pertenecientes a la línea.
+Tras experimentar con el rango de color hasta dar con el adecuado, la imagen resultante se puede observar a continuación, donde se ha conseguido eliminar todos los otros elementos y mantener solo los píxeles pertenecientes a la línea.
 
 ![img_segmentada](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/img_segmentada.jpg)
 
 
 
-Para la tarea de seguimiento de la línea, nos interesa encontrar el centro de dicha línea para usarlo de guía para el coche. Para ello vamos a utilizar la función _findContours()_ de OpenCV la cual recibe como entrada la imagen deseada y los métodos que se desean utilizar. En este caso utilizaremos el modo _cv.RETR_EXTERNAL_ ya que solo nos interesa encontrar los contornos externos de la línea y el modo _cv.CHAIN_APPROX_SIMPLE_ que sería el método de búsqueda de contornos simple. 
+Para la tarea de seguimiento de la línea, es necesario encontrar el centro de dicha línea para usarlo de guía para el coche, se va a utilizar la función _findContours()_ de OpenCV. 
 
 `contornos, _ = cv.findContours(img_Segmentada, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)`
 
 
 
-Una vez calculados los contornos debemos buscar el contorno más grande, para ello utilizamos la función max() de OpenCV pasándole como argumentos los contornos calculados y que encuentre el contorno que tenga mayor área. Posteriormente, a ese contorno calculamos su momento para quedarnos con las coordenadas del centroide. 
-
-
-Apartir del momento del contorno más grande obtenemos las coordenadas de su centroide y las representamos sobre la imagen para que nos sirvan como guía. 
-
+Una vez calculados los contornos hay que encontrar el contorno más grande y posteriormente calcular su momento para quedarnos con las coordenadas del centroide, el cual representaremos sobre la imagen para que sirga como guía. 
 
 `cv.circle(img, (cord_x_contorno, cord_y_contorno), 5, (0, 255, 0), -1)`
 
 `cv.drawContours(img, [contorno_grande], -1, (0, 255, 0), 2)`
 
 
-
 ![centroide linea](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centroide.jpg)
 
-Ya tenemos el centroide de la línea pero debemos encontrar el centro de la imagen para poder comparar continuamente el centro de la línea con el centro de la imagen y hacer que coincidan para que el coche no se salga de la línea. Para obtener el centro de la imagen utilizamos la función shape() de OpenCV, la cual nos devuelve el alto y ancho de la imagen. En este caso la imagen tiene un tamaño de 640 x 480 por lo tanto, el centro será 320 x 240. Estas coordenadas las usamos para representar el centro de la imagen constantemente y que nos sirva como guía tambien. 
+
+Una vez obtenido el centroide de la línea, hay determinar el centro de la imagen para compararlo continuamente con el centroide de la línea. Esto nos permitirá asegurarnos de que el coche permanezca en la línea. En este caso, la imagen tiene un tamaño de 640x480 píxeles, por lo tanto, el centro de la imagen se encuentra en las coordenadas (320, 240). Estas coordenadas se utilizan como referencia constante del centro de la imagen, lo que nos ayuda a guiar el coche y mantenerlo en la trayectoria correcta.
 
 `img = HAL.getImage()`
 
@@ -86,7 +75,7 @@ Ya tenemos el centroide de la línea pero debemos encontrar el centro de la imag
 
 ![centro_imag](https://github.com/hanaiga/Vision_Robotica/blob/main/Follow_line/centr_img.jpg)
 
-Para poder conseguir que el coche mantenga un comportamiento adecuado, se va a centrar la atención en el punto más alejado de la línea, es decir en el horizonte, de esta manera nos podemos anticipar a las trayectorias del coche. Por lo tanto, para poder centrar la atención en una zona concreta de la imagen se utiliza la ROI, de esta manera se consigue algo parecido a la siguiente imagen. 
+Para asegurar una conducción adecuado del coche, nos enfocaremos en el punto más alejado de la línea, es decir, en el horizonte. De esta manera, podremos anticipar las trayectorias del coche y tomar las decisiones apropiadas. Para centrar nuestra atención en una zona específica de la imagen, utilizaremos una Región de Interés (ROI). La ROI nos permitirá delimitar y enfocarnos en la parte de la imagen que contiene la información relevante para el seguimiento de la línea, lo que facilitará el control y la toma de decisiones del coche.
 
 
 ## Ejecución
