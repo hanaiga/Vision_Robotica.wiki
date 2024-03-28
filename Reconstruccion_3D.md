@@ -60,6 +60,11 @@ Como se puede observar en la siguiente imagen, para cada punto se utiliza el ray
 
 ![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/mascara_linea.png)
 
+En la siguiente imagen se puede observa el resultado de aplicar la máscara de la línea a la imagen obtenida de la cámara derecha, obteniendo así la línea epipolar sobre la cual se van a buscar los puntos homólogos de los puntos seleccionados de manera aleatoria en la imagen de la cámara izquierda. 
+
+![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/linea_epipolar_punto.png)
+
+_Para obtener la línea final se utilizó finalmente el algoritmo cv.bitwise_and de OpenCV pero también se obtuvo la máscara utilizando np.where de Numpy y aunque la línea se obtiene perfectamente, los resultados finales sorprendentemente se ven afectados._
 
 **# decir algo de la franja epipolar**
 
