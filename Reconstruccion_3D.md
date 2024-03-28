@@ -93,6 +93,9 @@ Por lo tanto, resolviendo el sistema propuesto se obtiene el punto 3D correspond
 
 ![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/triangulación.png)
 
+## Resultados
+Tras realizar todo el proceso de implementación descrito anteriormente, el resultado de la reconstrucción se puede observar en el siguiente video, aunque a simple vista parece que la reconstrucción no se ha realizado de forma exitosa
+
 ## Conclusiones 
 
 
