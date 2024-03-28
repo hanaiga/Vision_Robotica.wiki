@@ -96,6 +96,8 @@ Por lo tanto, resolviendo el sistema propuesto se obtiene el punto 3D correspond
 ## Resultados
 Tras realizar todo el proceso de implementación descrito anteriormente, el resultado de la reconstrucción 3D se puede observar en el siguiente video. Aunque a simple vista parece que la reconstrucción no se ha realizado de forma exitosa, esto se debe a la ventana de simulación 3D que aparece en forma cuadrada, por lo tanto, todo lo que contiene se comprime y no permite extender dicha ventana. Pero haciendo Zoom se puede observar que sí se consigue realizar la reconstrucción y se mantiene la profundidad de la imagen. Aunque es cierto que hay algunos puntos sueltos, esto se podría arreglar mejorando el proceso de triangulación aplicando otras técnicas. 
 
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/video.png)](https://youtu.be/cYydRCAEogA)
+
 
 
 ## Licencia
