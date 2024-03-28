@@ -94,12 +94,8 @@ Por lo tanto, resolviendo el sistema propuesto se obtiene el punto 3D correspond
 ![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/triangulación.png)
 
 ## Resultados
-Tras realizar todo el proceso de implementación descrito anteriormente, el resultado de la reconstrucción se puede observar en el siguiente video, aunque a simple vista parece que la reconstrucción no se ha realizado de forma exitosa
+Tras realizar todo el proceso de implementación descrito anteriormente, el resultado de la reconstrucción 3D se puede observar en el siguiente video. Aunque a simple vista parece que la reconstrucción no se ha realizado de forma exitosa, esto se debe a la ventana de simulación 3D que aparece en forma cuadrada, por lo tanto, todo lo que contiene se comprime y no permite extender dicha ventana. Pero haciendo Zoom se puede observar que sí se consigue realizar la reconstrucción y se mantiene la profundidad de la imagen. Aunque es cierto que hay algunos puntos sueltos, esto se podría arreglar mejorando el proceso de triangulación aplicando otras técnicas. 
 
-## Conclusiones 
-
-
-Como se puede observar en los anteriores videos, gracias a las diversas implementaciones realizadas, se ha logrado el vehículo continúe circulando incluso cuando se enfrenta a obstáculos, retomando su trayectoria de manera efectiva y en un tiempo total de 45 segundos. Aunque este progreso es significativo, el tiempo de recorrido podría reducirse aún más mediante experimentación adicional con la velocidad lineal, angular y las constantes de ganancia. Además, otra posibilidad sería implementar el control integral junto con los otros controles ya implementados para mejorar aún más el rendimiento del vehículo en el circuito.
 
 
 ## Licencia
