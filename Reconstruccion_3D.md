@@ -13,18 +13,18 @@ La información acerca de la instalación y preparación del entorno se encuentr
 
 ## Puntos de interés
 
-Para empezar a realizar la practica es necesario obtener las imágenes de la camara derecha y izquierda. Para ello se puede utilizar el siguiente comando:
+Para empezar a realizar la practica es necesario obtener las imágenes de la cámara derecha y izquierda. Para ello se puede utilizar el siguiente comando:
 
 ` imagen_L = HAL.getImage('left') `
 
 ` imagen_R = HAL.getImage('right') ` 
 
-En la siguiente imagen se puede observar el resultado obtenido de la cámara izquierda y de la cámara derecha.
+En la siguiente Figura se puede observar la imagen obtenida de la cámara izquierda y de la cámara derecha.
 
 ![stereo](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/stereo.png)
 
 
-Lo primero que hay que hacer es obtener los bordes de la imagen sobre la que vamos a trabajar, en este caso, la imagen de la izquierda. Existen diversos filtros para obtener los bordes, en este caso se probó el filtro de Sobel y el filtro de Canny. Se ha optado por utilizar finalmente el filtro de Canny puesto que da como resultado unos bordes mas finos y más continuos mientras que el filtro de Sobel mantiene otra información aparte de los bordes. 
+Lo primero que hay que hacer es obtener los bordes de la imagen sobre la que vamos a trabajar, en este caso, la imagen de la cámara izquierda. Existen diversos filtros para obtener los bordes, en este caso se probó el filtro de Sobel y el filtro de Canny. Se ha optado por utilizar finalmente el filtro de Canny puesto que da como resultado unos bordes mas finos y más continuos mientras que el filtro de Sobel mantiene otra información aparte de los bordes. 
 
 ![sobel](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/sobelvscanny.png)
 
@@ -32,7 +32,6 @@ Una vez obtenidos los bordes de la imagen, hay que almacenar dichos pixeles pues
 
 Para reducir además el tiempo de cómputo, se van a seleccionar de manera aleatoria una serie de esos puntos, que son los que se van a utilizar en la reconstrucción 3D. 
 
-**meter foto donde se ven los puntos **
 
 ## Proyección del rayo
 
@@ -52,13 +51,12 @@ Puesto que tenemos dos imágenes en las que solo cambia un poco el ángulo hacia
 
 El término de línea epipolar, relacionado con la geometría epipolar,  se refiere a la línea en la imagen de una cámara donde se proyecta el rayo desde un punto en el espacio 3D que se está observando con otra cámara.
 
-La geometría epipolar describe la relación geométrica entre dos cámaras que están observando la misma escena desde distinto ángulo y se basa en el plano epipolar, que es el plano que contiene la línea que ven de ambas cámaras. 
+La geometría epipolar describe la relación geométrica entre dos cámaras que están observando la misma escena desde distinto ángulo y se basa en el plano epipolar, que es el plano que contiene la línea que ven de ambas cámaras. Para más información consultar el siguiente enlace [Reconstrucción 3D stereo](https://es.ids-imaging.com/technical-articles-details/whitepaper-depth-information-3d-images.html).
 
 Por lo tanto, dado el rayo de proyección de una cámara, se calcula la línea epipolar correspondiente en la imagen de la otra cámara (cámara derecha). Dicha línea epipolar representa todas las posibles posiciones en las que el punto observado en la cámara izquierda podría aparecer en la imagen de la cámara derecha.
 
-En este caso, una vez obtenido el rayo de proyección de la cámara izquierda, lo vamos a utilizar para obtener la línea epipolar en la otra cámara, puesto que sobre la misma se van a encontrar los puntos homólogos. Para ello, lo primero que hay que hacer es obtener dos puntos de la cámara izquierda y posteriormente encontrar la línea recta que une esos puntos. Esa línea recta será nuestra máscara la cual aplicaremos a la imagen de la cámara derecha para obtener los pixeles de la imagen que estén solo en esa franja. 
+En este caso, una vez obtenido el rayo de proyección de la cámara izquierda, lo vamos a utilizar para obtener la línea epipolar en la otra cámara, puesto que sobre la misma se van a encontrar los puntos homólogos. Para ello, lo primero que hay que hacer es obtener dos puntos de la cámara izquierda y posteriormente encontrar la línea recta que une esos puntos. Esa línea recta será nuestra máscara la cual aplicaremos a la imagen de la cámara derecha para obtener los píxeles de la imagen que estén solo en esa franja ya que buscar un solo pixel no es suficiente para encontrar el homólogo. 
 
-Como se puede observar en la siguiente imagen, para cada punto se utiliza el rayo obtenido de la cámara izquierda para encontrar la máscara de la línea epipolar. También se puede observar que la línea tiene un grosor puesto que sobre esa franja se va a buscar el punto homólogo. 
 
 ![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/mascara_linea.png)
 
@@ -68,14 +66,11 @@ En la siguiente imagen se puede observa el resultado de aplicar la máscara de l
 
 _**Para obtener la línea final se utilizó finalmente el algoritmo cv.bitwise_and de OpenCV pero también se obtuvo la máscara utilizando np.where de Numpy y aunque la línea se obtiene perfectamente, los resultados finales sorprendentemente se ven afectados._
 
-**# decir algo de la franja epipolar**
-
-
 ## Puntos Homólogos
 
-Una vez encontrada la línea epipolar, el siguiente paso es encontrar el punto homólogo en la cámara derecha, es decir, el punto seleccionado de la imagen de la cámara izquierda, se obtiene la línea epipolar en la cámara derecha y sobre esta misma línea se va a buscar el punto homólogo. 
+Una vez encontrada la línea epipolar, el siguiente paso es encontrar el punto homólogo en la cámara derecha, es decir, el punto homologo del seleccionado en la imagen de la cámara izquierda. Para ello se obtiene la línea epipolar en la cámara derecha y sobre dicha línea se va a buscar el punto homólogo. 
 
-Para realizar la búsqueda se selecciona una región de interés (ROI) que contenga el punto de interés, en este caso de 9x9 y se recorre toda la línea epipolar en busca del punto que haga mejor match utilizando el algoritmo cv.matchTemplate de OpenCv y ese será el punto homólogo.
+Para realizar la búsqueda se selecciona una región de interés (ROI) (puesto que con un solo píxel no es suficiente encontrar el homólogo) que contenga el punto de interés, en este caso de 9x9  y se recorre toda la línea epipolar en busca del punto que haga mejor match utilizando el algoritmo cv.matchTemplate de OpenCv y ese será el punto homólogo.
 
 ![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/match.png)
 
@@ -83,7 +78,7 @@ _**Una vez obtenidos los resultados de cv.matchTemplate se intentó obtener el m
 
 ## Triangulación
 
-Una vez tenemos el punto de la cámara izquierda y su homólogo en la cámara derecha hay obtener el punto en 3D para hacer la construcción. Primero habría que obtener el [rayo de proyecció](https://github.com/hanaiga/Vision_Robotica/wiki/Reconstruccion_3D/_edit#proyecci%C3%B3n-del-rayo) de la cámara derecha como hicimos con la izquierda. Posteriormente, habría que encontrar el punto donde se cortan ambos rayos en el espacio 3D y eso nos daría el punto 3D, como se puede observar en la imagen inferior. Para ello, siguiendo los apuntes de la asignatura de Visión 3D de **José Miguel Buenaposada Biencinto** tenemos que resolver un sistema Ax = b donde cada término corresponde a:
+Una vez tenemos el punto de la cámara izquierda y su homólogo en la cámara derecha hay obtener el punto en 3D para hacer la construcción. Primero habría que obtener el rayo de proyección de la cámara derecha como hicimos con la [izquierda](https://github.com/hanaiga/Vision_Robotica/wiki/Reconstruccion_3D/_edit#proyecci%C3%B3n-del-rayo). Posteriormente, habría que encontrar el punto donde se cortan ambos rayos en el espacio 3D y eso nos daría el punto 3D, como se puede observar en la imagen inferior. Para ello, siguiendo los apuntes de la asignatura de Visión 3D de **José Miguel Buenaposada Biencinto** tenemos que resolver un sistema Ax = b donde cada término corresponde a:
 
 * A --> ecuaciones de los vectores directores de los rayos de proyección
 * b --> puntos de origen de los rayos de proyección
@@ -94,7 +89,7 @@ Por lo tanto, resolviendo el sistema propuesto se obtiene el punto 3D correspond
 ![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/triangulación.png)
 
 ## Resultados
-Tras realizar todo el proceso de implementación descrito anteriormente, el resultado de la reconstrucción 3D se puede observar en el siguiente video. Aunque a simple vista parece que la reconstrucción no se ha realizado de forma exitosa, esto se debe a la ventana de simulación 3D que aparece en forma cuadrada, por lo tanto, todo lo que contiene se comprime y no permite extender dicha ventana. Pero haciendo Zoom se puede observar que sí se consigue realizar la reconstrucción y se mantiene la profundidad de la imagen. Aunque es cierto que hay algunos puntos sueltos, esto se podría arreglar mejorando el proceso de triangulación aplicando otras técnicas. 
+Tras realizar todo el proceso de implementación descrito anteriormente, el resultado de la reconstrucción 3D se puede observar en el siguiente video. Aunque a simple vista parece que la reconstrucción no se ha realizado de forma exitosa, esto se debe a la ventana de simulación 3D que aparece en forma cuadrada, por lo tanto, todo lo que contiene se comprime y no se permite extender dicha ventana. Pero haciendo Zoom se puede observar que sí se consigue realizar la reconstrucción y se mantiene la profundidad de la imagen. Aunque es cierto que hay algunos puntos sueltos, esto se podría arreglar mejorando el proceso de triangulación aplicando otras técnicas. 
 
 [![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/video.png)](https://youtu.be/cYydRCAEogA)
 
