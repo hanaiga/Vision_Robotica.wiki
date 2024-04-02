@@ -72,6 +72,8 @@ Una vez encontrada la línea epipolar, el siguiente paso es encontrar el punto h
 
 Para realizar la búsqueda se selecciona una región de interés (ROI) (puesto que con un solo píxel no es suficiente encontrar el homólogo) que contenga el punto de interés, en este caso de 9x9  y se recorre toda la línea epipolar en busca del punto que haga mejor match utilizando el algoritmo cv.matchTemplate de OpenCv y ese será el punto homólogo.
 
+En la siguiente se puede observar a la izquierda la ROI y a la derecha la línea sobre la que se busca el mejor match del ROI. 
+
 ![mascara](https://github.com/hanaiga/Vision_Robotica/blob/main/imags_reco3D/match.png)
 
 _**Una vez obtenidos los resultados de cv.matchTemplate se intentó obtener el mejor match utilizando minMaxLoc pero no se obtuvieron buenos resultados por lo tanto, se optó por numpy._ 
