@@ -4,7 +4,7 @@
 
 La práctica consiste en resolver un problema de autolocalización utilizando una cámara (por ejemplo la webcam o la cámara del móvil) a partir de balizas o marcadores de Aruco. Por ello, Se tratará el problema del Perspective-n-Point. 
 
-![](https://github.com/hanaiga/Vision_Robotica/blob/main/autolocalizacion3d/aruco.jpg)
+![](https://github.com/hanaiga/Vision_Robotica/blob/main/autolocalizacion3d/aruco.png)
 
 ## Enlaces de interés 
 
