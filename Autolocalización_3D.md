@@ -22,10 +22,10 @@ Teniendo las coordenadas 2D y 3D, utilizamos la función _cv2.calibrateCamera()_
 
 Por lo tanto, los pasos a seguir para calibrar la cámara son los siguientes: 
 
-1. `Obtener las coordenadas 3D y 2D                                                                                         `
-2. `cv2.findChessboardCorners()  - Búsqueda de las esquinas                                                                                            `
-3. `cv2.cornerSubPix()  - Refinar la búsqueda de esquinas                                                                                              `
-4. `cv2.findChessboardCorners() - Calibrar la cámara                                                                                                   ` 
+1. `Obtener las coordenadas 3D y 2D                                                                                  `
+2. `cv2.findChessboardCorners()  - Búsqueda de las esquinas                                                          `
+3. `cv2.cornerSubPix()  - Refinar la búsqueda de esquinas                                                            `
+4. `cv2.findChessboardCorners() - Calibrar la cámara                                                                 ` 
 
 En la siguiente imagen se pueden observar las esquinas que ha encontrado la función de _cv2.findChessboardCorners()_ usando la función _cv2.drawChessboardCorners()_ para dibujar las mismas. 
 
@@ -38,13 +38,13 @@ Una vez que la cámara ya está calibrada hay que generar el marcador de Aruco q
 
 Antes de detectar el marcador de Aruco hay que seguir los siguientes pasos: 
 
-1. `cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_7X7_100) - Devuelve un diccionario predefinido del marcador Aruco elegido                          ` 
-2. `cv2.aruco.DetectorParameters() - Obtener los parámetros del marcador                                                                                `  
+1. `cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_7X7_100) - Diccionario predefinido del marcador Aruco elegido    ` 
+2. `cv2.aruco.DetectorParameters() - Obtener los parámetros del marcador                                              `  
 
 Para detectar el marcador de Aruco, obtener su identificador y dibujar su contorno y esquinas:
 
-3. `cv2.aruco.detectMarkers(gris, aruco_dic, parameters=parametros_aruco) - Devuelve las esquinas detectadas y el identificador del marcador            ` 
-4. `cv2.aruco.drawDetectedMarkers(frame, esquinas, borderColor=(0, 255, 0)) - Dibuja el contorno del marcador y las esquinas                            ` 
+3. `cv2.aruco.detectMarkers(gris, aruco_dic, parameters=parametros_aruco) - esquinas detectadas y el id del marcador  ` 
+4. `cv2.aruco.drawDetectedMarkers(frame, esquinas, borderColor=(0, 255, 0)) - Dibuja el contorno del marcador         ` 
 
 **poner foto del aruco con la deteccion de contorno y esquinas**
 
@@ -57,13 +57,13 @@ Una vez estimada la posición y orientación de la cámara podemos dibujar los e
 
 Por lo tanto, para estimar la posición y orientación y dibujar los ejes de referencia sobre el marcador usas las siguientes funciones:
 
-5. `cv2.solvePnP() - estimar la posición y orientación de la cámara                                                                                     `
-6. `cv2.drawFrameAxes() - dibujar los ejes de referencia sobre el marcador                                                                              `
+5. `cv2.solvePnP() - estimar la posición y orientación de la cámara                                                   `
+6. `cv2.drawFrameAxes() - dibujar los ejes de referencia sobre el marcador                                            `
 
 Finalmente, hay que representar el centro óptico de la cámara respecto del marcador en el espacio 3D. Para obtener el centro óptico de la cámara hay que recurrir a los vectores `rvecs` y `tvecs` que hemos obtenido al resolver el problema de PnP. El centro óptico se calcularía de la siguiente manera:
 
-7. `R = cv2.Rodrigues(rvec) - Conversión de Rodrigues de la matriz de rotación                                                                          `
-8. `centro_optico = (-R[0].T @ tvec) - cálculo del centro óptico                                                                                        `
+7. `R = cv2.Rodrigues(rvec) - Conversión de Rodrigues de la matriz de rotación                                        `
+8. `centro_optico = (-R[0].T @ tvec) - cálculo del centro óptico                                                      `
    
    
 ## Resultados Autolocalización 3D
