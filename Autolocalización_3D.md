@@ -22,7 +22,7 @@ Teniendo las coordenadas 2D y 3D, utilizamos la función _cv2.calibrateCamera()_
 
 Por lo tanto, los pasos a seguir para calibrar la cámara son los siguientes: 
 
-1. `Obtener las coordenadas 3D y 2D                                                                                                                    `
+1. `Obtener las coordenadas 3D y 2D                                                                                         `
 2. `cv2.findChessboardCorners()  - Búsqueda de las esquinas                                                                                            `
 3. `cv2.cornerSubPix()  - Refinar la búsqueda de esquinas                                                                                              `
 4. `cv2.findChessboardCorners() - Calibrar la cámara                                                                                                   ` 
