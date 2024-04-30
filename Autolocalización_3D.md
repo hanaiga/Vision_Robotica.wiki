@@ -85,7 +85,7 @@ Para ejecutar el algoritmo de autolocalización hay que utilizar el siguiente co
 
 * En `--camera` hay que especificar **webCam** para utilizar la webcam del portátil o **ipCam** para utilizar una cámara IP. 
 
-* En `--IPid` si se ha seleccionado webcam hay que introducir el **identificador** de la cámara, en caso contrario, introducir la ** Dirección IP y puerto** de la cámara IP. 
+* En `--IPid` si se ha seleccionado webcam hay que introducir el **identificador** de la cámara, en caso contrario, introducir la **Dirección IP y puerto** de la cámara IP. 
 
 
 # Conclusiones
