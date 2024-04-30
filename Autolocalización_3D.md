@@ -79,7 +79,7 @@ Además de representar el centro óptico, es útil visualizar la trayectoria de 
 
 Para ejecutar el algoritmo de autolocalización hay que utilizar el siguiente comando: 
 
-` python .\autoLocalization.py --calibrate=True --camera=ip --ipid=http://192.168.1.144:8080/video                                                    `
+` python .\autoLocalization.py --calibrate=True --camera=ip --ipid=http://192.168.1.144:8080/video                      `
 
 * En `--calibrate` hay que especificar **True** que indicaría calibrar cámara o **False** que indicaría lo contrario. 
 
