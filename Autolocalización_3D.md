@@ -90,6 +90,9 @@ Para ejecutar el algoritmo de autolocalización hay que utilizar el siguiente co
 
 * En `--IPid` si se ha seleccionado webcam hay que introducir el **identificador** de la cámara, en caso contrario, introducir la **Dirección IP y puerto** de la cámara IP. 
 
+[![Watch the video](https://github.com/hanaiga/Vision_Robotica/blob/main/autolocalizacion3d/video.png)](https://youtu.be/P1vDxOXX2EE)
+
+
 
 # Conclusiones
 
