@@ -58,7 +58,7 @@ Una vez detectado el marcador de Aruco, hay que estimar la pose (posición y ori
 Una vez estimada la posición y orientación de la cámara podemos dibujar los ejes de referencia sobre el marcador utilizando la función `cv2.drawFrameAxes()`. Estos ejes representan la posición y orientación de la cámara en relación con la baliza.
 
 
-Por lo tanto, para estimar la posición y orientación y dibujar los ejes de referencia sobre el marcador usas las siguientes funciones:
+Por lo tanto, para estimar la posición y orientación y dibujar los ejes de referencia sobre el marcador hay que usar las siguientes funciones:
 
 5. `cv2.solvePnP() - estimar la posición y orientación de la cámara                                                   `
 6. `cv2.drawFrameAxes() - dibujar los ejes de referencia sobre el marcador                                            `
